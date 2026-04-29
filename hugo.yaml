@@ -1,0 +1,279 @@
+baseURL: https://www.anawaert.com
+languageCode: zh-cn
+title: Anawaert
+
+module:
+  # uncomment line below for local development of module
+  # workspace: hugo.work
+  imports:
+    path: /hugo-fresh
+
+googleAnalytics:  # 将跟踪代码放入不带引号的位置，如 UA-XXX 用于通用跟踪或 G-XXX 分析 v4 跟踪
+# 抑制警告
+  disableKinds:
+  - taxonomy
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true  # 允许使用原始 HTML 在 Markdown 文件中
+
+params:
+  # Open graph allows easy social sharing. If you don't want it you can set it to false or just delete the variable
+  # Open Graph 使得社交分享变得更加容易。如果你不想要它，可以将其设置为 false 或者直接删除这个变量
+  openGraph: true
+  # Used as meta data; describe your site to make Google Bots happy
+  # 用作元数据；描述你的站点以使 Google Bots 开心
+  description:
+  # Preloader ensures images are loaded before displaying to the user. If you don't want it uncomment to set it to false
+  # 预加载器确保在显示给用户之前加载图像。如果你不想要它，请取消注释并将其设置为 false
+  preloader: true
+
+  navbarlogo:
+  # Logo (from static/images/logos/___)
+    image: logos/Anawaert-new-horizontal-logo-256-cropped-gray.png
+    link: /
+    # Default width/height. Uncomment if you need to change
+    # 默认宽度/高度。如果需要更改，请取消注释
+    # width: 112
+    # height: 36
+    
+  # 字体默认为 Open Sans，大小为 400 和 600
+  # The default font is Open Sans with sizes 400 and 600
+  font:
+    name: "Open Sans"
+    sizes: [400,600]
+
+  hero:
+    # Main hero title
+    # 主页大标题
+    title: Anawaert
+    # Hero subtitle (optional)
+    # 主页副标题（可选）
+    subtitle: 专注于实用工具的开发与机器学习技术，持续提供优质的开源产品与服务
+    # Button text
+    # 主页按钮文字
+    buttontext: 了解更多
+    # Where the main hero button links to
+    # 主页按钮会跳转至的链接
+    buttonlink: "/about"
+    # Hero image (from static/images/___)
+    # 主页图片（从 static/images/___）
+    image: illustrations/hero-image.png
+
+    # Footer logos (from static/images/logos/clients/*.svg)
+    # 主页底部的 logo（从 static/images/logos/clients/*.svg）
+    # urls are optional
+    # urls 是可选的
+    # clientlogos:
+    # - logo: systek
+    #   url: https://google.com
+    # - logo: tribe
+    #   url: https://stefma.github.io/hugo-fresh/
+    # - logo: kromo
+    #   url: https://github.com/StefMa/hugo-fresh
+    # - logo: infinite
+    #   url: https://hugo-fresh.vercel.app/
+    # - logo: gutwork
+    #   url: https://bulma.io/
+
+  # Customizable navbar. For a dropdown, add a "sublinks" list.
+  # 可自定义的顶部导航栏。要添加下拉菜单，请添加一个 "sublinks" 列表。
+  navbar:
+  - title: 文档
+    url: https://docs.anawaert.com/
+  - title: 博客
+    url: https://blog.anawaert.com/
+  # - title: 快速链接
+  #   sublinks:
+  #   - title: Dropdown item
+  #     url: /
+  #   - title: Dropdown item
+  #     url: /
+  #   - title: Dropdown item
+  #     url: /
+  # - title: 实用资源
+  #   sublinks:
+  #   - title: Dropdown item
+  #     url: /
+  #   - title: Dropdown item
+  #     url: /
+  #   - title: Dropdown item
+  #     url: /
+  - title: 关于 Anawaert Studio
+    url: /about
+  # - title: 注册/登录
+  #   url: /
+  #   button: true
+
+  # Sidebar navigation
+  # 侧边栏导航
+  # sidebar:
+  #   # Logo (from static/images/logos/___.svg)
+  #   logo: fresh-square
+  #   sections:
+  #   - title: User
+  #     icon: user
+  #     links:
+  #     - text: Profile
+  #       url: /
+  #     - text: Account
+  #       url: /
+  #     - text: Settings
+  #       url: /
+  #   - title: Messages
+  #     icon: envelope
+  #     links:
+  #     - text: Inbox
+  #       url: /
+  #     - text: Compose
+  #       url: /
+  #   - title: Images
+  #     icon: image
+  #     links:
+  #     - text: Library
+  #       url: /
+  #     - text: Upload
+  #       url: /
+  #   - title: Settings
+  #     icon: cog
+  #     links:
+  #     - text: User settings
+  #       url: /
+  #     - text: App settings
+  #       url: /
+  
+  # 第一节内容（主页往下第一页）
+  # 横向排列的多个方块布局内容
+  # section1:
+  #   title: 多样化的产品种类
+  #   subtitle: 专注技术，高效易用
+  #   tiles:
+  #   - title: 计算机视觉与机器学习程序
+  #     icon: laptop-cloud
+  #     text: 使用计算机视觉与机器学习技术完成特定任务的应用程序
+  #     url: /
+  #     buttonText: 了解计算机视觉与机器学习程序
+  #   - title: 桌面实用程序
+  #     icon: laptop-globe
+  #     text: 运行在 Windows、macOS 与各 Linux 发行版上的应用程序
+  #     url: /
+  #     buttonText: 了解桌面实用程序
+  #   - title: 工具类程序
+  #     icon: plug-cloud
+  #     text: 为提升效率、简化工作内容而开发的小型工具类程序
+  #     url: /
+  #     buttonText: 了解工具类程序
+    
+  # 第二节内容（主页往下第二页）
+  # 2 列 3 行的布局，父 Title 位于左侧，子 Title 和 Text 位于右侧
+  # section2:
+  #   title: You're here because you want the best
+  #   subtitle: And we know it
+  #   features:
+  #   - title: Powerful and unified interface
+  #     text: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin ornare magna eros, eu pellentesque tortor vestibulum ut. Maecenas non massa sem. Etiam finibus odio quis feugiat facilisis.
+  #     # Icon (from static/images/illustrations/icons/___.svg)
+  #     icon: laptop-globe
+  #   - title: Cross-device synchronisation
+  #     text: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin ornare magna eros, eu pellentesque tortor vestibulum ut. Maecenas non massa sem. Etiam finibus odio quis feugiat facilisis.
+  #     icon: doc-sync
+  #   - title: Nomad system
+  #     text: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin ornare magna eros, eu pellentesque tortor vestibulum ut. Maecenas non massa sem. Etiam finibus odio quis feugiat facilisis.
+  #     icon: mobile-feed
+
+  # 第三节内容（主页往下第三页）
+  # 一张图片与一行文字、按钮
+  # section3:
+  #   title: One platform
+  #   subtitle: To rule them all
+  #   image: illustrations/mockups/app-mockup.png
+  #   buttonText: Get started
+  #   buttonLink: "#"
+
+  # 第四节内容（主页往下第四页）
+  # 与第 1 节类似的内容，但是这里是客户的评价
+  # section4:
+  #   title: Our Clients love us!
+  #   subtitle: Lorem ipsum sit dolor amet is a dummy text used by typography industry
+  #   clients:
+  #   - name: Irma Walters
+  #     quote: Lorem ipsum dolor sit amet, elit deleniti dissentias quo eu, hinc minim appetere te usu, ea case duis scribentur has. Duo te consequat elaboraret, has quando suavitate at.
+  #     job: Accountant
+  #     img: 1
+  #   - name: John Bradley
+  #     quote: Lorem ipsum dolor sit amet, elit deleniti dissentias quo eu, hinc minim appetere te usu, ea case duis scribentur has. Duo te consequat elaboraret, has quando suavitate at.
+  #     job: Financial Analyst
+  #     img: 2
+  #   - name: Gary Blackman
+  #     quote: Lorem ipsum dolor sit amet, elit deleniti dissentias quo eu, hinc minim appetere te usu, ea case duis scribentur has. Duo te consequat elaboraret, has quando suavitate at.
+  #     job: HR Manager
+  #     img: 3
+
+  # 第五节内容（最后一页）
+  # 一个联系表单
+  section5:
+    title: 联系我们
+    subtitle: 倾听每一位用户的心声
+    buttonText: 发送消息
+    action: https://formspree.io/f/mlgaqyry
+    method: POST
+
+  # Footer
+  # 底部
+  footer:
+    # Logo (from static/images/logos/___)
+    logo: Anawaert-new-horizontal-logo-2048-cropped-greenblue.png
+    # Social Media Title
+    # 社交媒体标题
+    socialmediatitle: 关注 Anawaert
+    # Social media links (GitHub, Twitter, etc.). All are optional.
+    # 社交媒体链接（GitHub、Twitter 等）。所有都是可选的。
+    socialmedia:
+    - link: https://github.com/Anawaert
+      # Icons are from Font Awesome
+      icon: github
+    # - link: https://dribbble.com/#
+    #   icon: dribbble
+    # - link: https://facebook.com/#
+    #   icon: facebook
+    # - link: https://twitter.com/StefMa91
+    #   icon: twitter
+    # - link: https://bitbucket.org/#
+    #   icon: bitbucket
+    bulmalogo: true
+
+    # Quicklinks
+    # 快速链接
+    quicklinks:
+      column1:
+        title: "软件系列"
+        links:
+        - text: "桌面实用程序"
+          link: /
+        - text: "计算机视觉与机器学习程序"
+          link: /
+        - text: "工具类程序"
+          link: /
+
+      # column2:
+      #   title: "文档"
+      #   links:
+      #   - text: Latest news
+      #     link: /blog/first
+      #   - text: Tech articles
+      #     link: /blog/second
+        
+      column3:
+        title: "博客"
+        links:
+        - text: ".NET 技术"
+          link: https://blog.anawaert.com/categories/dotnet
+        - text: "计算机视觉"
+          link: https://blog.anawaert.com/categories/computer-vision
+        - text: "机器学习"
+          link: https://blog.anawaert.com/categories/machine-learning
+        - text: "数据结构与算法"
+          link: https://blog.anawaert.com/categories/algorithm
+        - text: "杂谈"
+          link: https://blog.anawaert.com/categories/tittle-tattle
