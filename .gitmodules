@@ -1,6 +1,6 @@
 [submodule "themes/hugo-fresh"]
 	path = themes/hugo-fresh
-	url = git@github.com:Anawaert/aw-hugo-fresh.git
+	url = https://github.com/StefMa/hugo-fresh.git
 [submodule "themes/bulma"]
 	path = themes/bulma
-	url = git@github.com:Anawaert/aw-bulma.git
+	url = https://github.com/jgthms/bulma.git

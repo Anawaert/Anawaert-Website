@@ -9,9 +9,9 @@ Anawaert Studio 是一个由 Viktor Adam 创立并维护的微型工作室，旨
 | :---: | :---------: | :-------: | :---: |
 | Viktor Adam（维亚）| OpenCV (Python)、PyTorch、C++ (17)、C#、WPF 与 Avalonia UI | anawaertmain@outlook.com | Founder & Maintainer |
 
-Anawaert（英式英标：/ænə’weə(r)t/）改自单词 "unaware"，意在表示“由该组织及其开发的软件，能够让人们在无意识、自然而然的情况下去使用、感受”，中文名作“安维”。2017 年 10 月，"Anawaert" 第一次作为工作室（工作站）名字出现，全称 "Anawaert Workstation"。2019 年 8 月，Anawaert Workstation 更名为 "Skysail Studio"，中文译作“天帆工作室”。2021 年 4 月，Skysail Studio 再次更名为 Anawaert Studio，并一直沿用至今。
+Anawaert（英式英标：/ænə’weə(r)t/）改自单词 "unaware"，意在表示“由该组织及其开发的软件，能够让人们在无意识、自然而然的情况下去使用与感受”，中文名为“安维”。2017 年 10 月，"Anawaert" 第一次作为工作室（工作站）名字出现，全称 "Anawaert Workstation"。2019 年 8 月，Anawaert Workstation 更名为 "Skysail Studio"，中文译作“天帆工作室”。2021 年 4 月，Skysail Studio 再次更名为 Anawaert Studio，并一直沿用至今。
 
 若您想与 Anawaert Studio 取得联系，可以发送邮件到以下邮箱：
-*   anawaertstudio@outlook.com
+-   anawaertstudio@outlook.com
 
-当然，您也可以在[博客](https://blog.anawaert.com/)、[文档](https://docs.anawaert.com/)站的任意评论区或是 Anawaert 的其他平台的账户下留言评论，比如 GitHub。Anawaert 会认真查看并尽可能回复。感谢您的关注，让我们在技术的顶峰相见！
+当然，您也可以在 [博客](https://blog.anawaert.com/)、[文档](https://docs.anawaert.com/) 站的任意评论区或是 Anawaert 的其他平台的账户下留言评论，Anawaert 会认真查看并尽可能回复。感谢您的关注，让我们在技术的顶峰相见！
