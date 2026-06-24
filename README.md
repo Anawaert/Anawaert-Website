@@ -1,67 +1,65 @@
 ## Anawaert Website
-[Anawaert 官方网站](https://www.anawaert.com)仓库，基于 [Hugo](https://gohugo.io/) 构建，主要用于展示工作室介绍、导航入口与联系信息。
+[**[ English (BrE) ]**](./README.md) | [简体中文](./README-zh.md)
 
-### 技术信息
+Repository for the [official Anawaert website](https://www.anawaert.com), built with [Hugo](https://gohugo.io/). It is primarily used to present information about the studio, navigation links and contact details.
+
+### Technical Information
 * Hugo (Extended)
 * Hugo Modules
-* `hugo-fresh` 主题（通过 Git Submodule 引入）
-* Bulma（由主题引入）
-* Formspree（联系表单提交）
+* `hugo-fresh` theme (included as a Git submodule)
+* Bulma (included by the theme)
+* Formspree (contact form submissions)
 
-### 快速开始
-#### 克隆仓库（含子模块）
-``` bash
+### Quick Start
+#### Clone the Repository (Including Submodules)
+```bash
 git clone --recurse-submodules https://github.com/Anawaert/Anawaert-Website.git
 cd Anawaert-Website
 ```
 
-如果已经克隆过但没有子模块：
-``` bash
+If you have already cloned the repository without its submodules:
+```bash
 git submodule update --init --recursive
 ```
 
-#### 本地预览
-``` bash
+#### Local Preview
+```bash
 hugo server
 ```
 
-默认访问：`http://localhost:1313/`
+Visit `http://localhost:1313/` by default.
 
-#### 生产构建
-``` bash
+#### Build the Website
+```bash
 hugo
 ```
 
-构建产物位于 `public/`。
+The generated website is located in `public/`.
 
-### 目录结构
+### Directory Structure
 
-``` text
+```text
 .
-├─ hugo.yaml                 # 站点主配置（导航、首页区块、联系表单、页脚等）
+├─ hugo.yaml                 # Main site configuration (navigation, home page sections, contact form, footer, etc.)
 ├─ content/
 │  └─ about/
-│     └─ index.md            # “关于 Anawaert Studio”页面内容
+│     └─ index.md            # Content for the “About Anawaert Studio” page
 ├─ static/
-│  └─ images/                # 站点使用的 logo、插图、favicon
+│  └─ images/                # Logos, illustrations and favicon used by the website
 ├─ themes/
-│  ├─ hugo-fresh/            # 主题子模块
-│  └─ bulma/                 # CSS 框架子模块
+│  ├─ hugo-fresh/            # Theme submodule
+│  └─ bulma/                 # CSS framework submodule
 └─ archetypes/
-   └─ default.md             # 新页面默认 Front Matter 模板
+   └─ default.md             # Default Front Matter template for new pages
 ```
 
-### 常见问题
-#### 子模块拉取失败
-`themes/*` 的子模块 URL 当前为 SSH 形式，即 `git@github.com:...`，  
-请确认本机已配置可访问对应仓库的 GitHub SSH Key，否则请改用 HTTPS 形式。
-
-#### Hugo 缓存目录权限报错（在 Windows 上可能会出现）
-若出现缓存目录写入报错，可在当前终端指定项目内缓存目录再执行以下 PowerShell 命令：
-``` PowerShell
+### Common Issues
+#### Hugo Cache Directory Permission Error (May Occur on Windows)
+If an error occurs while writing to the cache directory, set a cache directory within the project in the current terminal before running Hugo:
+```powershell
 $env:HUGO_CACHEDIR = ".\\.hugo_cache"
 hugo
 ```
 
-### 写在最后
-欢迎关注 Anawaert！😄
+### Final Note
+Follow Anawaert for more! 😄
