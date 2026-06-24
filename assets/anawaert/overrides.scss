@@ -1,0 +1,26 @@
+#navbar-clone {
+    background: rgba(255, 255, 255, 0.8);
+    transform: translateY(-150%);
+    box-shadow: rgba(0, 0, 0, 0.12) 0 1px 1px 0, rgba(0, 0, 0, 0.16) 0 6px 20px -4px, rgb(255, 255, 255) 0 1px 0.5px 0 inset;
+    backdrop-filter: saturate(180%) blur(20px);
+}
+
+#backtotop a {
+    background-color: rgba(102, 103, 107, 0.8);
+    box-shadow: rgba(0, 0, 0, 0.12) 0 1px 1px 0, rgba(0, 0, 0, 0.16) 0 6px 20px -4px, rgba(102, 103, 107, 0.8) 0 1px 0.5px 0 inset;
+    backdrop-filter: saturate(180%) blur(20px);
+}
+
+footer.footer-dark {
+    .footer-logo img {
+        height: 64px;
+    }
+
+    .footer-column .footer-header h3 {
+        text-transform: none;
+    }
+}
+
+.sidebar {
+    width: 250px;
+}

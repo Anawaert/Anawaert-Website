@@ -3,6 +3,7 @@ languageCode: zh-cn
 title: Anawaert
 
 module:
+  replacements: "github.com/jgthms/bulma -> bulma"
   # uncomment line below for local development of module
   # workspace: hugo.work
   imports:
@@ -247,7 +248,7 @@ params:
     # 快速链接
     quicklinks:
       column1:
-        title: "软件系列"
+        title: "软件系列（内容尚未完工）"
         links:
         - text: "桌面实用程序"
           link: /
