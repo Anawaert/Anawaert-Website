@@ -7,7 +7,7 @@ module:
   # uncomment line below for local development of module
   # workspace: hugo.work
   imports:
-    path: /hugo-fresh
+    path: hugo-fresh
 
 googleAnalytics:  # 将跟踪代码放入不带引号的位置，如 UA-XXX 用于通用跟踪或 G-XXX 分析 v4 跟踪
 # 抑制警告
