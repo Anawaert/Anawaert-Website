@@ -1,9 +1,17 @@
 name: Build Release
 
 on:
-  push:
-    tags:
-      - "v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release version, for example 1.0.1.1"
+        required: true
+        default: "1.0.1.1"
+      prerelease:
+        description: "Mark this release as a pre-release"
+        required: true
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -16,54 +24,84 @@ jobs:
   release:
     runs-on: ubuntu-latest
     env:
-      DART_SASS_VERSION: 1.101.0
       HUGO_VERSION: 0.126.1
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       TZ: Asia/Shanghai
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v4
         with:
           submodules: recursive
           fetch-depth: 0
 
-      - name: Create local tools directory
-        run: mkdir -p "${HOME}/.local"
-
-      - name: Install Dart Sass
+      - name: Prepare release metadata
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
         run: |
-          curl -sfL --output-dir "${{ runner.temp }}" -O "https://github.com/sass/dart-sass/releases/download/${DART_SASS_VERSION}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz"
-          tar -C "${HOME}/.local" -xf "${{ runner.temp }}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz"
-          echo "${HOME}/.local/dart-sass" >> "${GITHUB_PATH}"
+          version="${INPUT_VERSION#v}"
+
+          if [[ ! "${version}" =~ ^[0-9]+(\.[0-9]+){3}$ ]]; then
+            echo "::error::Version must use four numeric components, for example 1.0.1.1."
+            exit 1
+          fi
+
+          tag_name="v${version}"
+
+          if git ls-remote --exit-code --tags origin "refs/tags/${tag_name}" >/dev/null 2>&1; then
+            echo "::error::Tag ${tag_name} already exists. Choose a new release version."
+            exit 1
+          fi
+
+          echo "VERSION=${version}" >> "${GITHUB_ENV}"
+          echo "TAG_NAME=${tag_name}" >> "${GITHUB_ENV}"
+          echo "RELEASE_NAME=Anawaert Website v${version}" >> "${GITHUB_ENV}"
+          echo "ASSET_BASE=anawaert-website-${version}" >> "${GITHUB_ENV}"
 
       - name: Install Hugo Extended
         run: |
-          curl -sfL --output-dir "${{ runner.temp }}" -O "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz"
-          mkdir -p "${HOME}/.local/hugo"
-          tar -C "${HOME}/.local/hugo" -xf "${{ runner.temp }}/hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz"
-          echo "${HOME}/.local/hugo" >> "${GITHUB_PATH}"
+          mkdir -p "${HOME}/.local/bin"
+          curl -sfL -o "${{ runner.temp }}/hugo.tar.gz" "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz"
+          tar -C "${HOME}/.local/bin" -xzf "${{ runner.temp }}/hugo.tar.gz" hugo
+          echo "${HOME}/.local/bin" >> "${GITHUB_PATH}"
 
-      - name: Log tool versions
-        run: |
-          sass --version
-          hugo version
+      - name: Log Hugo version
+        run: hugo version
 
       - name: Build
         run: |
           hugo \
-            --gc \
             --minify \
             --cacheDir "${{ runner.temp }}/hugo_cache"
 
       - name: Package site
         run: |
-          tar -C public -czf "anawaert-website-${GITHUB_REF_NAME}.tar.gz" .
-          (cd public && zip -r "../anawaert-website-${GITHUB_REF_NAME}.zip" .)
+          tar -C public -czf "${ASSET_BASE}.tar.gz" .
+          (cd public && zip -qr "../${ASSET_BASE}.zip" .)
+          sha256sum "${ASSET_BASE}.tar.gz" "${ASSET_BASE}.zip" > "${ASSET_BASE}.sha256"
+
+      - name: Create release tag
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "${TAG_NAME}" -m "${RELEASE_NAME}"
+          git push origin "refs/tags/${TAG_NAME}"
 
       - name: Create GitHub Release
+        env:
+          INPUT_PRERELEASE: ${{ inputs.prerelease }}
         run: |
-          gh release create "${GITHUB_REF_NAME}" \
-            "anawaert-website-${GITHUB_REF_NAME}.tar.gz" \
-            "anawaert-website-${GITHUB_REF_NAME}.zip" \
-            --verify-tag \
+          release_args=(
+            --verify-tag
+            --title "${RELEASE_NAME}"
             --generate-notes
+          )
+
+          if [[ "${INPUT_PRERELEASE}" == "true" ]]; then
+            release_args+=(--prerelease)
+          fi
+
+          gh release create "${TAG_NAME}" \
+            "${ASSET_BASE}.tar.gz" \
+            "${ASSET_BASE}.zip" \
+            "${ASSET_BASE}.sha256" \
+            "${release_args[@]}"

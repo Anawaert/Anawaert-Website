@@ -30,6 +30,11 @@ params:
   # 预加载器确保在显示给用户之前加载图像。如果你不想要它，请取消注释并将其设置为 false
   preloader: true
 
+  release:
+    # Website release version
+    # 网站发行版本
+    version: "1.0.1.1"
+
   navbarlogo:
   # Logo (from static/images/logos/___)
     image: logos/Anawaert-new-horizontal-logo-256-cropped-gray.png
